@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Art Lounge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="images/Sketches/Logo-Art.png" alt="Art Lounge Logo">
+        <h1>Art Lounge</h1>
+    </div>
+
+    <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <form class="search-bar" onsubmit="handleSearch(event)">
+        <input id="site-search" type="search" placeholder="Search Art Lounge..." aria-label="Search Art Lounge">
+        <button type="submit">Go</button>
+    </form>
+
+    <nav>
+        <ul>
+            <li><a href="tutorials.html">Tutorials</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+<section class="fade-in contact-wrapper">
+    <div class="contact-left">
+        <h2>Contact Me</h2>
+        <p>If you have questions or want to learn more, send a message!</p>
+
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <div class="contact-right">
+        <div class="lets-connect">
+            <h3>Let's Connect!</h3>
+            <p>Follow me on social media</p>
+            
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm4.5 7.5h-1.5a1.5 1.5 0 0 0-1.5 1.5v1.5h3l-.5 3h-2.5v6h-3v-6h-2v-3h2v-1.5c0-2 1.5-3.5 3.5-3.5h2.5v2.5z"/>
+                    </svg>
+                    Instagram
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 2h-3a6 6 0 00-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 012-2h3z"/>
+                    </svg>
+                    Facebook
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon youtube" title="YouTube">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.54c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33zM9.75 15.02v-6.04l5.75 3.02-5.75 3.02z"/>
+                    </svg>
+                    YouTube
+                </a>
+            </div>
+
+            <div class="connect-note">
+                <p>💡 You can also reach out through my social media channels!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Adiwang Paul Wilbur</p>
+</footer>
+
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    navToggle?.addEventListener('click', () => {
+        document.querySelector('header')?.classList.toggle('nav-open');
+    });
+
+    function handleSearch(event) {
+        event.preventDefault();
+        const query = document.querySelector('#site-search')?.value.trim().toLowerCase();
+        if (!query) return;
+        const elements = Array.from(document.querySelectorAll('h1, h2, h3, p, li'));
+        const match = elements.find(el => el.textContent.toLowerCase().includes(query));
+        elements.forEach(el => el.classList.remove('search-hit'));
+        if (match) {
+            match.classList.add('search-hit');
+            match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            alert(`No results found for "${query}". Try another word.`);
+        }
+    }
+</script>
+
+</body>
+</html>

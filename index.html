@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art Lounge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="images/Sketches/Logo-Art.png" alt="Art Lounge Logo">
+        <h1>Art Lounge</h1>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero fade-in">
+    <div class="hero-container">
+
+        <div class="hero-left">
+        <img id="hero-gif" src="images/Backgrounds/BackgrounfGIF.gif" alt="Artwork">
+        </div>
+
+        <div class="hero-right">
+            <h1>ART<br>LOUNGE</h1>
+            <h3>VISUAL ARTIST</h3>
+            <p>
+                Explore your artistic journey with our collection of tutorials and resources.
+            </p>
+
+            <a href="tutorials.html" class="btn">START LEARNING!</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DECORATIVE GIFS -->
+<img src="images/Backgrounds/Duck.gif" alt="Duck Animation" class="decorative-gif duck-gif">
+<img src="images/Backgrounds/DragonDancing.gif" alt="Dragon Dancing Animation" class="decorative-gif dragon-gif">
+
+<footer>
+    <p>&copy; 2026 Adiwang Paul Wilbur</p>
+</footer>
+
+<script>
+    const gifElement = document.getElementById('hero-gif');
+    const gifs = [
+        'images/Backgrounds/Background1.jpg',
+        'images/Backgrounds/BackgrounfGIF.gif'
+    ];
+
+    let currentGifIndex = 0;
+
+    function changeGif() {
+        currentGifIndex = (currentGifIndex + 1) % gifs.length;
+        gifElement.src = gifs[currentGifIndex];
+    }
+
+    // Change GIF every 3 seconds
+    setInterval(changeGif, 3000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorials - Art Lounge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="tutorials">
+
+<header>
+    <div class="brand">
+        <img src="images/Sketches/Logo-Art.png" alt="Art Lounge Logo">
+        <h1>Art Lounge</h1>
+    </div>
+
+    <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <form class="search-bar" onsubmit="handleSearch(event)">
+        <input id="site-search" type="search" placeholder="Search Art Lounge..." aria-label="Search Art Lounge">
+        <button type="submit">Go</button>
+    </form>
+
+    <nav>
+        <ul>
+            <li><a href="tutorials.html" class="active">Tutorials</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="tutorials-page">
+
+<section class="tutorials-hero">
+    <h1>Learn Art, Step by Step</h1>
+    <p>Explore simple tutorials and improve your drawing skills through guided videos.</p>
+</section>
+
+<section class="tutorials-grid">
+
+<div class="tutorial-card" onclick="openVideo('eEC-My0HKro', 'How to Draw a Face')">
+
+    <div class="thumbnail-container">
+        <img src="images/Thumbnails/Thumbnail.jpg" alt="How to Draw a Face Thumbnail">
+        <div class="play-btn">▶</div>
+    </div>
+
+    <div class="tutorial-info">
+        <h3>How to Draw a Face</h3>
+    </div>
+
+</div>
+
+<div class="tutorial-card tall" onclick="openVideo('XtZwCHmiC1k')">
+    <img src="images/Thumbnails/Thumbnail4.jpg" alt="Shading Basics Thumbnail">
+    <div class="play-btn">▶</div>
+    <div class="tutorial-info">
+        <h3>Shading Basics</h3>
+    </div>
+</div>
+
+<div class="tutorial-card" onclick="openVideo('U0OV3ucVYuM')">
+    <img src="images/Thumbnails/Thumbnail2.jpg" alt="Perspective Drawing Thumbnail">
+    <div class="play-btn">▶</div>
+    <div class="tutorial-info">
+        <h3>Face Proportions</h3>
+    </div>
+</div>
+
+<div class="tutorial-card tall" onclick="openVideo('zKboHeej6hk')">
+    <img src="images/Thumbnails/Thumbnail5.jpg" alt="Lighting Techniques Thumbnail">
+    <div class="play-btn">▶</div>
+    <div class="tutorial-info">
+        <h3>Lighting Techniques</h3>
+    </div>
+</div>
+
+<div class="tutorial-card" onclick="openVideo('wneb8vxVy6c')">
+    <img src="images/Thumbnails/Thumbnail1.jpg" alt="Sketch Practice Thumbnail">
+    <div class="play-btn">▶</div>
+    <div class="tutorial-info">
+        <h3>Sketch Practice</h3>
+    </div>
+</div>
+
+<div class="tutorial-card tall" onclick="openVideo('6vapw6n6FyU')">
+    <img src="images/Thumbnails/Thumbnail6.jpg" alt="Advanced Shading Thumbnail">
+    <div class="play-btn">▶</div>
+    <div class="tutorial-info">
+        <h3>Advanced Shading</h3>
+    </div>
+</div>
+
+<div class="tutorial-card" onclick="openVideo('O61NED7VZIc')">
+    <img src="images/Thumbnails/Thumbnail3.jpg" alt="Line Art Basics Thumbnail">
+    <div class="play-btn">▶</div>
+    <div class="tutorial-info">
+        <h3>Line Art Basics</h3>
+    </div>
+</div>
+
+<div class="tutorial-card tall" onclick="openVideo('6vapw6n6FyU')">
+    <img src="images/Thumbnails/Thumbnail7.jpg" alt="Detailing Techniques Thumbnail">
+    <div class="play-btn">▶</div>
+    <div class="tutorial-info">
+        <h3>Detailing Techniques</h3>
+    </div>
+</div>
+
+</section>
+
+<!-- 🎥 POPUP VIDEO -->
+<div class="video-modal" id="videoModal">
+    <div class="video-content">
+        
+        <span class="close-btn" onclick="closeVideo()">✖</span>
+
+        <iframe id="videoFrame" src="" allowfullscreen></iframe>
+
+        <h3 id="videoTitle"></h3>
+
+        <a id="youtubeLink" target="_blank">Watch on YouTube</a>
+
+    </div>
+</div>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Adiwang Paul Wilbur</p>
+</footer>
+
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    navToggle?.addEventListener('click', () => {
+        document.querySelector('header')?.classList.toggle('nav-open');
+    });
+
+    function handleSearch(event) {
+        event.preventDefault();
+        const query = document.querySelector('#site-search')?.value.trim().toLowerCase();
+        if (!query) return;
+        const elements = Array.from(document.querySelectorAll('h1, h2, h3, p, li'));
+        const match = elements.find(el => el.textContent.toLowerCase().includes(query));
+        elements.forEach(el => el.classList.remove('search-hit'));
+        if (match) {
+            match.classList.add('search-hit');
+            match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            alert(`No results found for "${query}". Try another word.`);
+        }
+    }
+</script>
+
+<!-- 🎥 VIDEO MODAL SCRIPT -->
+<script>
+function openVideo(id, title) {
+    const modal = document.getElementById("videoModal");
+    const frame = document.getElementById("videoFrame");
+    const videoTitle = document.getElementById("videoTitle");
+    const youtubeLink = document.getElementById("youtubeLink");
+
+    frame.src = "https://www.youtube.com/embed/" + id;
+    videoTitle.textContent = title;
+    youtubeLink.href = "https://www.youtube.com/watch?v=" + id;
+
+    modal.style.display = "flex";
+}
+
+function closeVideo() {
+    const modal = document.getElementById("videoModal");
+    const frame = document.getElementById("videoFrame");
+
+    frame.src = "";
+    modal.style.display = "none";
+}
+</script>
+
+</body>
+</html>

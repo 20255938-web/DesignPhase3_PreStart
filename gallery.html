@@ -1,0 +1,168 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - Art Lounge</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="images/Sketches/Logo-Art.png" alt="Art Lounge Logo">
+        <h1>Art Lounge</h1>
+    </div>
+
+    <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <form class="search-bar" onsubmit="handleSearch(event)">
+        <input id="site-search" type="search" placeholder="Search Art Lounge..." aria-label="Search Art Lounge">
+        <button type="submit">Go</button>
+    </form>
+
+    <nav>
+        <ul>
+            <li><a href="tutorials.html">Tutorials</a></li>
+            <li><a href="gallery.html" class="active">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+<section class="gallery-grid">
+
+    <img src="images/ArtWall/draw1.jpg" alt="Drawing 1">
+    <img src="images/ArtWall/draw2.jpeg" alt="Drawing 2">
+    <img src="images/ArtWall/draw3.jpeg" alt="Drawing 3">
+    <img src="images/ArtWall/draw4.jpeg" alt="Drawing 4">
+    <img src="images/ArtWall/draw5.jpeg" alt="Drawing 5">
+    <img src="images/ArtWall/draw6.jpeg" alt="Drawing 6">
+    <img src="images/ArtWall/draw7.jpeg" alt="Drawing 7">
+    <img src="images/ArtWall/draw8.jpeg" alt="Drawing 8">
+    <img src="images/ArtWall/draw9.jpg" alt="Drawing 9">
+    <img src="images/ArtWall/draw10.jpg" alt="Drawing 10">
+    <img src="images/ArtWall/draw11.jpg" alt="Drawing 11">
+    <img src="images/ArtWall/draw12.png" alt="Drawing 12">
+    <img src="images/ArtWall/draw13.jpg" alt="Drawing 13">
+    <img src="images/ArtWall/draw14.jpg" alt="Drawing 14">
+    <img src="images/ArtWall/draw15.jpg" alt="Drawing 15">
+    
+
+
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Adiwang Paul Wilbur</p>
+</footer>
+
+<!-- LIGHTBOX MODAL -->
+<div id="lightbox-modal" class="lightbox-modal">
+    <div class="lightbox-content">
+        <img id="lightbox-image" src="" alt="">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-prev" onclick="changeImage(-1)">&#10094;</button>
+        <button class="lightbox-next" onclick="changeImage(1)">&#10095;</button>
+    </div>
+</div>
+
+<script>
+    const navToggle = document.querySelector('.nav-toggle');
+    navToggle?.addEventListener('click', () => {
+        document.querySelector('header')?.classList.toggle('nav-open');
+    });
+
+    function handleSearch(event) {
+        event.preventDefault();
+        const query = document.querySelector('#site-search')?.value.trim().toLowerCase();
+        if (!query) return;
+        const elements = Array.from(document.querySelectorAll('h1, h2, h3, p, li'));
+        const match = elements.find(el => el.textContent.toLowerCase().includes(query));
+        elements.forEach(el => el.classList.remove('search-hit'));
+        if (match) {
+            match.classList.add('search-hit');
+            match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            alert(`No results found for "${query}". Try another word.`);
+        }
+    }
+
+    // LIGHTBOX FUNCTIONALITY
+    let currentImageIndex = 0;
+    const galleryImages = document.querySelectorAll('.gallery-grid img');
+
+    // Add click event to all gallery images
+    galleryImages.forEach((img, index) => {
+        img.addEventListener('click', () => openLightbox(index));
+    });
+
+    function openLightbox(index) {
+        currentImageIndex = index;
+        const modal = document.getElementById('lightbox-modal');
+        const modalImg = document.getElementById('lightbox-image');
+        const clickedImg = galleryImages[index];
+
+        modal.style.display = 'flex';
+        modalImg.src = clickedImg.src;
+        modalImg.alt = clickedImg.alt;
+
+        // Prevent body scroll when modal is open
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        const modal = document.getElementById('lightbox-modal');
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function changeImage(direction) {
+        currentImageIndex += direction;
+
+        // Loop back to start/end if needed
+        if (currentImageIndex >= galleryImages.length) {
+            currentImageIndex = 0;
+        } else if (currentImageIndex < 0) {
+            currentImageIndex = galleryImages.length - 1;
+        }
+
+        const modalImg = document.getElementById('lightbox-image');
+        const currentImg = galleryImages[currentImageIndex];
+
+        modalImg.src = currentImg.src;
+        modalImg.alt = currentImg.alt;
+    }
+
+    // Close modal when clicking outside the image
+    document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('lightbox-modal')) {
+            closeLightbox();
+        }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('lightbox-modal');
+        if (modal.style.display === 'flex') {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                changeImage(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeImage(1);
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
